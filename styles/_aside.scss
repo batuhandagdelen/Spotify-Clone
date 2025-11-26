@@ -1,0 +1,60 @@
+@use "./variables";
+@use "./mixin";
+
+aside {
+  background-color: variables.$grayColor;
+  padding: 20px;
+  border-radius: 10px;
+  @include mixin.tablet {
+    display: 20px 10px;
+  }
+  span {
+    @include mixin.tablet {
+      display: none;
+    }
+  }
+
+  //Fİgure
+  figure {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+
+    img {
+      width: 40px;
+    }
+    span {
+      font-size: 25px;
+      font-weight: bold;
+      color: variables.$greenColor;
+    }
+  }
+  // Nav
+  nav {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    margin-top: 30px;
+
+    a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 10px;
+      white-space: nowrap;
+      transition: all 0.3s ease;
+
+      &:hover {
+        background-color: variables.$greenColor;
+      }
+
+      i {
+        @include mixin.tablet {
+          font-size: 23px;
+        }
+      }
+    }
+  }
+}

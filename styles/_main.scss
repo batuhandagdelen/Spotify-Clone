@@ -1,0 +1,148 @@
+@use "./variables";
+@use "./mixin";
+main {
+  background-color: variables.$grayColor;
+  width: 100%;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  //*Header
+  header {
+    background-color: variables.$darkColor;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 10px;
+    gap: 20px;
+
+    form {
+      display: flex;
+      align-items: center;
+      box-shadow: 0 0 8px variables.$textColor;
+      border-radius: 5px;
+      width: 100%;
+      max-width: 350px;
+
+      @include mixin.mobile {
+        max-width: 100%;
+      }
+
+      // input
+      input {
+        background-color: transparent;
+        width: 100%;
+        padding: 15px;
+        color: variables.$textColor;
+      }
+
+      //button
+      button {
+        background: none;
+        color: variables.$textColor;
+        cursor: pointer;
+        font-size: 15px;
+        margin-right: 10px;
+      }
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+
+      a {
+        font-size: 14px;
+        white-space: nowrap;
+        color: #ddd;
+        transition: all 0.3s ease;
+
+        &:hover {
+          color: variables.$textColor;
+        }
+      }
+
+      @include mixin.mobile {
+        display: none;
+      }
+    }
+  }
+
+  //*Music-wrapper
+  .music-wrapper {
+    h1 {
+      margin: 20px 0;
+    }
+
+    .music-list {
+      height: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+
+      // card
+      .card {
+        background-color: variables.$darkColor;
+        padding: 10px;
+        border-radius: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        cursor: pointer;
+
+        &:hover .play {
+          opacity: 1;
+          bottom: 20px;
+        }
+
+        figure {
+          position: relative;
+          img {
+            width: 100%;
+            border-radius: 10px;
+          }
+          .play {
+            position: absolute;
+            right: 10px;
+            bottom: -20px;
+            background-color: variables.$greenColor;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: all 0.3s ease;
+
+            i {
+              pointer-events: none;
+            }
+
+            &:hover {
+              scale: 1.1;
+              rotate: (360deg);
+              background-color: #106d31;
+            }
+
+            i {
+              pointer-events: none;
+            }
+          }
+        }
+
+        // music-info
+        .music-info {
+          height: 100%;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          gap: 10px;
+        }
+      }
+    }
+  }
+}
